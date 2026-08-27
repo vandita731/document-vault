@@ -1,0 +1,49 @@
+scalar DateTime
+
+type Collection {
+  id: ID!
+  name: String!
+  slug: String!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  documents: [Document!]!
+}
+
+type Document {
+  id: ID!
+  title: String!
+  content: String!
+  collectionId: ID!
+  collection: Collection!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type DocumentEdge {
+  cursor: String!
+  node: Document!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  endCursor: String
+}
+
+type DocumentConnection {
+  edges: [DocumentEdge!]!
+  pageInfo: PageInfo!
+}
+
+type Query {
+  collections: [Collection!]!
+  collection(id: ID!): Collection
+  documents(collectionId: ID, search: String, first: Int, after: String): DocumentConnection!
+}
+
+type Mutation {
+  createCollection(name: String!, slug: String!): Collection!
+  createDocument(collectionId: ID!, title: String!, content: String!): Document!
+  updateDocument(id: ID!, title: String, content: String): Document!
+  deleteDocument(id: ID!): Boolean!
+  moveDocument(id: ID!, toCollectionId: ID!): Document!
+}
