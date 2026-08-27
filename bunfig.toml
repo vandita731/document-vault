@@ -1,0 +1,4 @@
+[test]
+preload = []
+coverage = false
+timeout = 30000
